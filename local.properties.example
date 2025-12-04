@@ -1,0 +1,32 @@
+# ==========================================
+# ARCHIVO DE EJEMPLO - local.properties
+# ==========================================
+# 
+# INSTRUCCIONES:
+# 1. Copia este archivo y renómbralo a "local.properties"
+# 2. Reemplaza los valores de ejemplo con tus credenciales reales
+# 3. NUNCA subas local.properties a git (ya está en .gitignore)
+#
+# ==========================================
+
+# SDK de Android (se configura automáticamente)
+sdk.dir=/path/to/your/Android/sdk
+
+# ==========================================
+# CREDENCIALES DE LA WEBAPP
+# ==========================================
+
+# URL del endpoint de login
+WEBAPP_LOGIN_URL=https://tu-api.ejemplo.com/login
+
+# API Key para autenticación
+WEBAPP_API_KEY=tu_api_key_aqui
+
+# URL base de la webapp embebida
+WEBAPP_BASE_URL=https://tu-webapp.ejemplo.com
+
+# Credenciales del cliente
+WEBAPP_CLIENT_USERNAME=tu_usuario
+WEBAPP_PASSWORD=tu_password
+WEBAPP_USER_ID=tu_user_id
+

@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Descarga Android</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 24px;
+        }
+        
+        .status {
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+        
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .status.info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        
+        button {
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #56ab2f 0%, #a8e063 100%);
+            color: white;
+        }
+        
+        .btn-info {
+            background: linear-gradient(135deg, #2193b0 0%, #6dd5ed 100%);
+            color: white;
+        }
+        
+        .btn-warning {
+            background: linear-gradient(135deg, #f2994a 0%, #f2c94c 100%);
+            color: white;
+        }
+        
+        .section {
+            margin: 30px 0;
+            padding-top: 20px;
+            border-top: 2px solid #f0f0f0;
+        }
+        
+        .section:first-child {
+            border-top: none;
+            padding-top: 0;
+        }
+        
+        h2 {
+            font-size: 18px;
+            color: #555;
+            margin-bottom: 15px;
+        }
+        
+        .log {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+            max-height: 200px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+        
+        .log-entry {
+            margin: 5px 0;
+            padding: 5px;
+            border-left: 3px solid #667eea;
+            padding-left: 10px;
+        }
+        
+        .log-entry.error {
+            border-left-color: #dc3545;
+            background: #fff5f5;
+        }
+        
+        .log-entry.success {
+            border-left-color: #28a745;
+            background: #f0fff4;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Test Descarga Android</h1>
+        <p style="color: #666; margin-bottom: 20px;">Prueba la descarga de archivos desde JavaScript</p>
+        
+        <!-- Status -->
+        <div id="status"></div>
+        
+        <!-- Test Interface -->
+        <div class="section">
+            <h2>1. Verificar Interface</h2>
+            <button class="btn-info" onclick="testInterface()">
+                🔍 Verificar Android Interface
+            </button>
+        </div>
+        
+        <!-- Test Downloads -->
+        <div class="section">
+            <h2>2. Probar Descargas</h2>
+            
+            <button class="btn-primary" onclick="descargarPDF()">
+                📄 Descargar PDF de Prueba
+            </button>
+            
+            <button class="btn-success" onclick="descargarImagen()">
+                🖼️ Descargar Imagen PNG
+            </button>
+            
+            <button class="btn-warning" onclick="descargarJSON()">
+                📊 Descargar Datos JSON
+            </button>
+        </div>
+        
+        <!-- Logs -->
+        <div class="section">
+            <h2>📋 Logs</h2>
+            <div id="log" class="log"></div>
+            <button class="btn-info" onclick="clearLog()" style="margin-top: 10px;">
+                🗑️ Limpiar Logs
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Función para agregar logs
+        function addLog(message, type = 'info') {
+            const logDiv = document.getElementById('log');
+            const entry = document.createElement('div');
+            entry.className = `log-entry ${type}`;
+            const timestamp = new Date().toLocaleTimeString();
+            entry.textContent = `[${timestamp}] ${message}`;
+            logDiv.appendChild(entry);
+            logDiv.scrollTop = logDiv.scrollHeight;
+            console.log(message);
+        }
+        
+        // Función para limpiar logs
+        function clearLog() {
+            document.getElementById('log').innerHTML = '';
+            addLog('Logs limpiados');
+        }
+        
+        // Función para mostrar status
+        function showStatus(message, type = 'info') {
+            const statusDiv = document.getElementById('status');
+            statusDiv.className = `status ${type}`;
+            statusDiv.textContent = message;
+            statusDiv.style.display = 'block';
+            
+            // Auto-ocultar después de 5 segundos
+            setTimeout(() => {
+                statusDiv.style.display = 'none';
+            }, 5000);
+        }
+        
+        // Test 1: Verificar que la interface existe
+        function testInterface() {
+            addLog('Verificando Android Interface...');
+            
+            if (typeof window.Android === 'undefined') {
+                addLog('❌ ERROR: window.Android no está definido', 'error');
+                showStatus('❌ No estás en la app Android o la interface no se registró', 'error');
+                return;
+            }
+            
+            if (typeof window.Android.downloadFile !== 'function') {
+                addLog('❌ ERROR: window.Android.downloadFile no existe', 'error');
+                showStatus('❌ La función downloadFile no está disponible', 'error');
+                return;
+            }
+            
+            if (typeof window.Android.testInterface === 'function') {
+                const result = window.Android.testInterface();
+                addLog(`✅ Test result: ${result}`, 'success');
+            }
+            
+            addLog('✅ Android Interface disponible', 'success');
+            addLog('✅ Función downloadFile encontrada', 'success');
+            showStatus('✅ Android Interface funcionando correctamente', 'success');
+        }
+        
+        // Test 2: Descargar PDF
+        function descargarPDF() {
+            addLog('Generando PDF de prueba...');
+            
+            try {
+                // Crear un PDF simple manualmente (sin jsPDF)
+                // Este es un PDF mínimo válido en Base64
+                const pdfBase64 = 'JVBERi0xLjQKJeLjz9MKNCAwIG9iago8PC9UeXBlL0NhdGFsb2cvUGFnZXMgMiAwIFI+PgplbmRvYmoKMiAwIG9iago8PC9UeXBlL1BhZ2VzL0tpZHNbMyAwIFJdL0NvdW50IDE+PgplbmRvYmoKMyAwIG9iago8PC9UeXBlL1BhZ2UvTWVkaWFCb3hbMCAwIDYxMiA3OTJdL1Jlc291cmNlczw8L0ZvbnQ8PC9GIDUgMCBSPj4+Pi9Db250ZW50cyA2IDAgUi9QYXJlbnQgMiAwIFI+PgplbmRvYmoKNSAwIG9iago8PC9UeXBlL0ZvbnQvU3VidHlwZS9UeXBlMS9CYXNlRm9udC9IZWx2ZXRpY2E+PgplbmRvYmoKNiAwIG9iago8PC9MZW5ndGggNDQ+PgpzdHJlYW0KQlQKL0YgMjQgVGYKNTAgNzAwIFRkCihSZWNpYm8gZGUgUHJ1ZWJhKSBUagpFVAplbmRzdHJlYW0KZW5kb2JqCnhyZWYKMCA3CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDAxNSAwMDAwMCBuIAowMDAwMDAwMDY0IDAwMDAwIG4gCjAwMDAwMDAxMjEgMDAwMDAgbiAKMDAwMDAwMDI0NCAwMDAwMCBuIAowMDAwMDAwMzA5IDAwMDAwIG4gCjAwMDAwMDAzODcgMDAwMDAgbiAKdHJhaWxlcgo8PC9TaXplIDcvUm9vdCA0IDAgUj4+CnN0YXJ0eHJlZgo0ODEKJSVFT0YK';
+                
+                addLog('PDF generado, iniciando descarga...');
+                
+                if (window.Android && window.Android.downloadFile) {
+                    const filename = `recibo_prueba_${Date.now()}.pdf`;
+                    window.Android.downloadFile(
+                        pdfBase64,
+                        filename,
+                        'application/pdf'
+                    );
+                    addLog(`✅ Descarga iniciada: ${filename}`, 'success');
+                    showStatus('✅ PDF descargado exitosamente', 'success');
+                } else {
+                    throw new Error('Android Interface no disponible');
+                }
+            } catch (error) {
+                addLog(`❌ Error: ${error.message}`, 'error');
+                showStatus('❌ Error al descargar PDF', 'error');
+            }
+        }
+        
+        // Test 3: Descargar imagen
+        function descargarImagen() {
+            addLog('Generando imagen PNG...');
+            
+            try {
+                // Crear un canvas y dibujar algo
+                const canvas = document.createElement('canvas');
+                canvas.width = 400;
+                canvas.height = 300;
+                const ctx = canvas.getContext('2d');
+                
+                // Fondo blanco
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, 400, 300);
+                
+                // Dibujar algo
+                ctx.fillStyle = '#667eea';
+                ctx.fillRect(50, 50, 300, 200);
+                
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 24px Arial';
+                ctx.textAlign = 'center';
+                ctx.fillText('Test Android', 200, 150);
+                
+                // Convertir a Base64
+                const imageBase64 = canvas.toDataURL('image/png');
+                
+                addLog('Imagen generada, iniciando descarga...');
+                
+                if (window.Android && window.Android.downloadFile) {
+                    const filename = `imagen_prueba_${Date.now()}.png`;
+                    window.Android.downloadFile(
+                        imageBase64,
+                        filename,
+                        'image/png'
+                    );
+                    addLog(`✅ Descarga iniciada: ${filename}`, 'success');
+                    showStatus('✅ Imagen descargada exitosamente', 'success');
+                } else {
+                    throw new Error('Android Interface no disponible');
+                }
+            } catch (error) {
+                addLog(`❌ Error: ${error.message}`, 'error');
+                showStatus('❌ Error al descargar imagen', 'error');
+            }
+        }
+        
+        // Test 4: Descargar JSON
+        function descargarJSON() {
+            addLog('Generando archivo JSON...');
+            
+            try {
+                const datos = {
+                    tipo: 'Prueba Android',
+                    fecha: new Date().toISOString(),
+                    timestamp: Date.now(),
+                    usuario: 'Usuario de Prueba',
+                    datos: {
+                        monto: 1500,
+                        moneda: 'MXN',
+                        servicio: 'Test Service'
+                    },
+                    items: [
+                        { id: 1, nombre: 'Item 1', precio: 500 },
+                        { id: 2, nombre: 'Item 2', precio: 1000 }
+                    ]
+                };
+                
+                // Convertir a JSON string
+                const jsonString = JSON.stringify(datos, null, 2);
+                
+                // Convertir a Base64
+                const base64 = btoa(unescape(encodeURIComponent(jsonString)));
+                
+                addLog('JSON generado, iniciando descarga...');
+                addLog(`Tamaño: ${jsonString.length} caracteres`);
+                
+                if (window.Android && window.Android.downloadFile) {
+                    const filename = `datos_prueba_${Date.now()}.json`;
+                    window.Android.downloadFile(
+                        base64,
+                        filename,
+                        'application/json'
+                    );
+                    addLog(`✅ Descarga iniciada: ${filename}`, 'success');
+                    showStatus('✅ JSON descargado exitosamente', 'success');
+                } else {
+                    throw new Error('Android Interface no disponible');
+                }
+            } catch (error) {
+                addLog(`❌ Error: ${error.message}`, 'error');
+                showStatus('❌ Error al descargar JSON', 'error');
+            }
+        }
+        
+        // Inicialización
+        window.addEventListener('DOMContentLoaded', () => {
+            addLog('Página cargada');
+            addLog('Verificando entorno...');
+            
+            // Detectar si estamos en Android
+            const isAndroid = typeof window.Android !== 'undefined';
+            addLog(isAndroid ? '✅ Entorno: Android App' : '⚠️ Entorno: Navegador Web', isAndroid ? 'success' : 'info');
+            
+            if (!isAndroid) {
+                showStatus('⚠️ No estás en la app Android. Algunas funciones no estarán disponibles.', 'info');
+            }
+        });
+    </script>
+</body>
+</html>
+
